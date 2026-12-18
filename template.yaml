@@ -19,8 +19,8 @@ Parameters:
 
 Globals:
   Function:
-    Timeout: 15
-    MemorySize: 512
+    Timeout: 20
+    MemorySize: 1769   # 1 full vCPU: halves the Anthropic SDK import on cold start
     Runtime: python3.11
     Architectures: [arm64]
 
@@ -32,7 +32,6 @@ Resources:
     Properties:
       CodeUri: backend/
       Handler: app.main.handler
-      ReservedConcurrentExecutions: 5   # cost guard: few containers, so the per-container cap stays meaningful
       Environment:
         Variables:
           ANTHROPIC_API_KEY: !Ref AnthropicApiKey
@@ -43,10 +42,25 @@ Resources:
         Api:
           Type: HttpApi
           Properties:
+            ApiId: !Ref ClassPulseHttpApi
             Path: /{proxy+}
             Method: ANY
+        Warmup:
+          Type: Schedule
+          Properties:
+            Schedule: rate(5 minutes)
+            Input: '{"warmup": true}'
+
+  ClassPulseHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Cost guard: cap traffic at the edge. New accounts can't reserve Lambda concurrency,
+      # so throttling here bounds how many containers (each with its own daily LLM cap) can run.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
 
 Outputs:
   ApiUrl:
     Description: Base URL for the frontend's VITE_API_BASE
-    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+    Value: !Sub "https://${ClassPulseHttpApi}.execute-api.${AWS::Region}.amazonaws.com"

@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 
 from app import rules, views
-from app.explain import Explainer, load_dotenv
+from app.explain import Explainer, load_dotenv, prewarm_sdk
 from app.models import ClassData
 
 load_dotenv()
@@ -35,6 +35,8 @@ app.add_middleware(
 )
 
 explainer = Explainer()
+if os.environ.get("ANTHROPIC_API_KEY"):
+    prewarm_sdk()
 state: dict[str, str] = {"scenario": DEFAULT_SCENARIO}
 
 
@@ -132,4 +134,14 @@ def switch_scenario(name: str) -> dict[str, str]:
     return {"current": name}
 
 
-handler = Mangum(app, lifespan="off")
+_mangum = Mangum(app, lifespan="off")
+
+
+def handler(event: dict[str, Any], context: Any) -> Any:
+    """Lambda entry point. A scheduled {"warmup": true} event keeps a container warm with the
+    Anthropic SDK loaded, so real visitors don't pay its multi-second import."""
+    if isinstance(event, dict) and event.get("warmup"):
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            explainer._get_client()
+        return {"warm": True}
+    return _mangum(event, context)

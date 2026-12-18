@@ -23,11 +23,12 @@ from app.rules import RulesResult, load_config
 from app.verify import annotate, verify
 
 MODEL = os.environ.get("CLASS_PULSE_MODEL", "claude-haiku-5-5")
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 # USD per million tokens for claude-haiku-5-5 (prompts under 100K tokens).
 PRICE_IN, PRICE_OUT = 0.10, 0.50
 MAX_ATTEMPTS = 2          # one retry with the verifier's errors, then the template
-REQUEST_TIMEOUT_S = 6.0   # keeps the explanation inside the 4 s budget in the normal case
+REQUEST_TIMEOUT_S = 5.0   # per model call
+RETRY_IF_UNDER_S = 2.5    # only retry when the first call was quick, so the panel never waits > ~6 s
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 CACHE_DIR = Path(os.environ.get("CLASS_PULSE_CACHE_DIR", BACKEND_DIR / ".cache"))
@@ -53,6 +54,11 @@ Output JSON with exactly these keys:
 - "next_step": exactly 1 sentence. One concrete action the teacher can do tomorrow, tied to the top issue. Name the standard, the weekday, or the group of scholars when relevant. Never generic advice like "keep monitoring" or "continue to track".
 - "cited_facts": the IDs of every fact you used. Always include the top issue.
 - "top_issue": copy the "top_issue" value from the input exactly (it may be null).
+
+What the fields mean:
+- value / value_2wk_ago: for mastery, the class average quiz score (%); for attendance and homework, the class rate (%). It is NOT a share of scholars.
+- scholars_below: how many scholars are below target. change_2wk: points gained or lost over the window.
+- For chronic_absence, value is the attendance rate of the flagged scholars only.
 
 Hard rules:
 - Every number you write must appear in a fact you cite (value, target, value_2wk_ago, change_2wk, scholars_below, min_absences, other_days_value) or be the window length (window_weeks / window_days). Copy numbers exactly. Do not compute new numbers (no differences, sums, averages or percentages of your own). Write numbers as digits, never as words, and do not use words like "half", "double" or "twice".
@@ -171,11 +177,17 @@ class LLMClient(Protocol):
         ...
 
 
+def prewarm_sdk() -> None:
+    """Import the SDK in the background. It is slow to import (seconds on Lambda), and doing it
+    here lets the summary answer at once while the first explanation finds the SDK ready."""
+    threading.Thread(target=lambda: __import__("anthropic"), daemon=True).start()
+
+
 class AnthropicClient:
     def __init__(self) -> None:
-        import anthropic  # imported lazily so the template path never needs it
+        import anthropic  # usually already imported by prewarm_sdk()
 
-        self._client = anthropic.Anthropic(timeout=REQUEST_TIMEOUT_S, max_retries=1)
+        self._client = anthropic.Anthropic(timeout=REQUEST_TIMEOUT_S, max_retries=0)
 
     def complete(self, system: str, user: str) -> tuple[str, int, int]:
         # Haiku 5.5 rejects non-default temperature, so determinism comes from no thinking,
@@ -280,7 +292,7 @@ class Explainer:
                     break
                 meta["errors"].append(check.errors)
                 feedback = check.errors
-                if not self.guard.allows():
+                if not self.guard.allows() or time.perf_counter() - started > RETRY_IF_UNDER_S:
                     break
             if output is None and "fallback_reason" not in meta:
                 meta["fallback_reason"] = "verifier rejected the AI output"

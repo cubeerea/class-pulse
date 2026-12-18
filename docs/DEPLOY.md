@@ -1,6 +1,9 @@
 # Deploying Class Pulse
 
-Everything below is ready to run; nothing has been deployed yet. It needs your AWS and Vercel accounts.
+**Backend: live** at `https://k6z11azfad.execute-api.us-east-1.amazonaws.com` (stack `class-pulse`, us-east-1, deployed 2026-12-18).
+**Frontend: not deployed yet** (step 2).
+
+Measured on the live API: the summary takes 0.3–0.5 s warm and about 2 s cold. Uncached AI explanations take 1.9–4.1 s warm; reloads take about 0.3 s from the cache. A scheduled warm-up ping every 5 minutes keeps a container warm with the Anthropic SDK loaded, because importing it costs several seconds on a cold container.
 
 ## 1. Backend → AWS Lambda (SAM)
 
@@ -10,6 +13,10 @@ Prerequisites: AWS CLI signed in (`aws login` or `aws configure`), SAM CLI, Pyth
 cd class-pulse
 sam build                       # uses backend/Makefile: app + data + Linux arm64 wheels (~69 MB)
 sam deploy --guided             # first time: stack name e.g. class-pulse, region e.g. us-east-1
+# or non-interactive, reading the key from backend/.env without echoing it:
+KEY="$(grep -E '^ANTHROPIC_API_KEY=' backend/.env | cut -d= -f2-)"
+sam deploy --stack-name class-pulse --region us-east-1 --resolve-s3 --capabilities CAPABILITY_IAM \
+  --no-confirm-changeset --parameter-overrides "AnthropicApiKey=$KEY" "AllowedOrigins=*" "DailyCapUsd=1.00"
 ```
 
 `--guided` asks for three parameters:
@@ -29,7 +36,7 @@ curl "$API_URL/api/classes/4B/summary?scenario=all_green" | head -c 300
 
 Notes:
 - The API key lives only in the Lambda environment. For production, move it to AWS Secrets Manager or SSM.
-- `ReservedConcurrentExecutions: 5` keeps the per-container cost cap meaningful (worst case 5 × cap per day).
+- New AWS accounts can't reserve Lambda concurrency (limit 10), so the cost guard is API Gateway throttling (10 req/s, burst 20) plus the per-container daily cap.
 - The explanation cache lives in `/tmp` per container; reloads within a container never re-call the model.
 - Lambda is stateless, so the frontend sends `?scenario=` on every GET after the Demo menu switches.
 

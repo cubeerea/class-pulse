@@ -80,3 +80,8 @@ def test_api_key_never_sent_to_client(monkeypatch, tmp_path) -> None:
     assert all("sk-ant" not in b for b in bodies)
     expl = client.get("/api/classes/4B/explanation").json()
     assert expl["source"] == "template"
+
+
+def test_warmup_event_does_not_hit_the_api(monkeypatch) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert main.handler({"warmup": True}, None) == {"warm": True}
