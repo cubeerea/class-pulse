@@ -1,0 +1,430 @@
+{
+ "fact_id": "F3",
+ "title": "Fractions (4.NF.B.3)",
+ "metric": "Quiz score",
+ "target": 80,
+ "status": "red",
+ "below_target": 26,
+ "scholars": [
+  {
+   "id": "S09",
+   "name": "Courtney M.",
+   "current": 30,
+   "trend": [
+    79,
+    73,
+    85,
+    72,
+    53,
+    30
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S16",
+   "name": "Danielle W.",
+   "current": 36,
+   "trend": [
+    84,
+    79,
+    80,
+    76,
+    51,
+    36
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S28",
+   "name": "Edwin B.",
+   "current": 49,
+   "trend": [
+    86,
+    82,
+    91,
+    71,
+    72,
+    49
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S19",
+   "name": "Erin P.",
+   "current": 49,
+   "trend": [
+    87,
+    88,
+    85,
+    83,
+    51,
+    49
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S07",
+   "name": "Roger S.",
+   "current": 49,
+   "trend": [
+    74,
+    80,
+    82,
+    78,
+    64,
+    49
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S01",
+   "name": "Mario H.",
+   "current": 52,
+   "trend": [
+    90,
+    78,
+    89,
+    86,
+    75,
+    52
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S17",
+   "name": "Amy B.",
+   "current": 54,
+   "trend": [
+    79,
+    82,
+    72,
+    75,
+    61,
+    54
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S25",
+   "name": "Jessica R.",
+   "current": 55,
+   "trend": [
+    87,
+    80,
+    79,
+    67,
+    62,
+    55
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S14",
+   "name": "Kyle C.",
+   "current": 59,
+   "trend": [
+    86,
+    83,
+    86,
+    82,
+    78,
+    59
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S11",
+   "name": "Theresa W.",
+   "current": 60,
+   "trend": [
+    93,
+    87,
+    86,
+    82,
+    77,
+    60
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S24",
+   "name": "Alicia G.",
+   "current": 61,
+   "trend": [
+    87,
+    84,
+    82,
+    89,
+    68,
+    61
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S05",
+   "name": "Benjamin H.",
+   "current": 61,
+   "trend": [
+    83,
+    83,
+    84,
+    78,
+    76,
+    61
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S15",
+   "name": "Henry P.",
+   "current": 63,
+   "trend": [
+    83,
+    81,
+    78,
+    81,
+    80,
+    63
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S26",
+   "name": "Tina W.",
+   "current": 64,
+   "trend": [
+    80,
+    84,
+    78,
+    77,
+    66,
+    64
+   ],
+   "target": 80,
+   "status": "red"
+  },
+  {
+   "id": "S10",
+   "name": "Barbara S.",
+   "current": 65,
+   "trend": [
+    78,
+    89,
+    92,
+    83,
+    69,
+    65
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S12",
+   "name": "Michele R.",
+   "current": 65,
+   "trend": [
+    89,
+    80,
+    88,
+    79,
+    66,
+    65
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S04",
+   "name": "Brian R.",
+   "current": 66,
+   "trend": [
+    83,
+    81,
+    77,
+    83,
+    70,
+    66
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S08",
+   "name": "David W.",
+   "current": 66,
+   "trend": [
+    86,
+    79,
+    82,
+    79,
+    73,
+    66
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S27",
+   "name": "Robert S.",
+   "current": 67,
+   "trend": [
+    88,
+    92,
+    80,
+    96,
+    70,
+    67
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S18",
+   "name": "Brian H.",
+   "current": 68,
+   "trend": [
+    82,
+    91,
+    81,
+    74,
+    67,
+    68
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S23",
+   "name": "John A.",
+   "current": 68,
+   "trend": [
+    87,
+    99,
+    97,
+    85,
+    68,
+    68
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S03",
+   "name": "Amanda D.",
+   "current": 71,
+   "trend": [
+    93,
+    98,
+    99,
+    86,
+    80,
+    71
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S20",
+   "name": "Lee R.",
+   "current": 71,
+   "trend": [
+    100,
+    91,
+    93,
+    90,
+    68,
+    71
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S06",
+   "name": "Chad D.",
+   "current": 73,
+   "trend": [
+    99,
+    81,
+    90,
+    82,
+    76,
+    73
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S13",
+   "name": "Drew W.",
+   "current": 74,
+   "trend": [
+    90,
+    91,
+    97,
+    88,
+    83,
+    74
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S21",
+   "name": "Shawn E.",
+   "current": 74,
+   "trend": [
+    89,
+    91,
+    99,
+    86,
+    86,
+    74
+   ],
+   "target": 80,
+   "status": "yellow"
+  },
+  {
+   "id": "S02",
+   "name": "Debra J.",
+   "current": 80,
+   "trend": [
+    100,
+    94,
+    99,
+    89,
+    81,
+    80
+   ],
+   "target": 80,
+   "status": "green"
+  },
+  {
+   "id": "S22",
+   "name": "Laura H.",
+   "current": 85,
+   "trend": [
+    100,
+    100,
+    100,
+    100,
+    96,
+    85
+   ],
+   "target": 80,
+   "status": "green"
+  }
+ ]
+}

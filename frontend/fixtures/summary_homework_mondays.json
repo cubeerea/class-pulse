@@ -196,6 +196,7 @@
  "top_issue": "F13",
  "scenario": "homework_mondays",
  "class": {
+  "id": "4B",
   "name": "Class 4B",
   "teacher_name": "Ms. Williams",
   "grade": 4
@@ -340,7 +341,7 @@
     {
      "fact_id": "F13",
      "status": "red",
-     "text": "Monday homework: 54%"
+     "text": "Monday homework: 54% (target 85%)"
     }
    ],
    "drill_fact_id": "F13"

@@ -1,0 +1,23 @@
+{
+ "why": "Every subject, attendance and homework are at or above target.",
+ "next_step": "No fix is needed this week; keep the current plan.",
+ "cited_facts": [],
+ "top_issue": null,
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Every subject, attendance and homework are at or above target."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "No fix is needed this week; keep the current plan."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

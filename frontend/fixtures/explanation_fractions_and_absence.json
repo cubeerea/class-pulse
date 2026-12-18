@@ -1,0 +1,81 @@
+{
+ "why": "Fractions (4.NF.B.3) fell from 82% to 62% in 2 weeks; 26 scholars are below the 80% target.",
+ "next_step": "Reteach add and subtract fractions with like denominators in small groups tomorrow, starting with the 26 scholars below 80%.",
+ "cited_facts": [
+  "F3"
+ ],
+ "top_issue": "F3",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Fractions (4.NF.B.3) fell from "
+  },
+  {
+   "text": "82%",
+   "fact_id": "F3",
+   "field": "value_2wk_ago"
+  },
+  {
+   "text": " to "
+  },
+  {
+   "text": "62%",
+   "fact_id": "F3",
+   "field": "value"
+  },
+  {
+   "text": " in "
+  },
+  {
+   "text": "2",
+   "fact_id": null,
+   "field": "window_weeks"
+  },
+  {
+   "text": " weeks; "
+  },
+  {
+   "text": "26",
+   "fact_id": "F3",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars are below the "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F3",
+   "field": "target"
+  },
+  {
+   "text": " target."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Reteach add and subtract fractions with like denominators in small groups tomorrow, starting with the "
+  },
+  {
+   "text": "26",
+   "fact_id": "F3",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars below "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F3",
+   "field": "target"
+  },
+  {
+   "text": "."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

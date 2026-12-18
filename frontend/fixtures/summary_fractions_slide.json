@@ -182,6 +182,7 @@
  "top_issue": "F3",
  "scenario": "fractions_slide",
  "class": {
+  "id": "4B",
   "name": "Class 4B",
   "teacher_name": "Ms. Williams",
   "grade": 4
@@ -230,7 +231,7 @@
     {
      "fact_id": "F3",
      "status": "red",
-     "text": "Fractions (4.NF.B.3): 61%"
+     "text": "Fractions (4.NF.B.3): 61% (target 80%)"
     }
    ],
    "drill_fact_id": "F3"

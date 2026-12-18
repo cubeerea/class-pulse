@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* One accent per status plus neutral grays. Text shades meet 4.5:1 on white. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-ok: #15803d;
+  --color-ok-ink: #14532d;
+  --color-ok-soft: #dcfce7;
+
+  --color-watch: #b45309;
+  --color-watch-ink: #78350f;
+  --color-watch-soft: #fef3c7;
+  --color-watch-cell: #fcd34d;
+
+  --color-off: #b91c1c;
+  --color-off-ink: #7f1d1d;
+  --color-off-soft: #fee2e2;
+  --color-off-cell: #dc2626;
+
+  --animate-slide-in: slide-in 180ms ease-out;
+  --animate-fade-in: fade-in 180ms ease-out;
+
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in,
+  .animate-fade-in,
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-100 text-gray-900 antialiased;
+}

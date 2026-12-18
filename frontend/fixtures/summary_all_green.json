@@ -182,6 +182,7 @@
  "top_issue": null,
  "scenario": "all_green",
  "class": {
+  "id": "4B",
   "name": "Class 4B",
   "teacher_name": "Ms. Williams",
   "grade": 4

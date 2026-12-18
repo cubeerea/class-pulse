@@ -1,0 +1,65 @@
+{
+ "why": "Inference (stories) (RL.4.1) is at 62% (target 80%); 28 scholars are below target.",
+ "next_step": "Reteach draw inferences from literary text in small groups tomorrow, starting with the 28 scholars below 80%.",
+ "cited_facts": [
+  "F7"
+ ],
+ "top_issue": "F7",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Inference (stories) (RL.4.1) is at "
+  },
+  {
+   "text": "62%",
+   "fact_id": "F7",
+   "field": "value"
+  },
+  {
+   "text": " (target "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F7",
+   "field": "target"
+  },
+  {
+   "text": "); "
+  },
+  {
+   "text": "28",
+   "fact_id": "F7",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars are below target."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Reteach draw inferences from literary text in small groups tomorrow, starting with the "
+  },
+  {
+   "text": "28",
+   "fact_id": "F7",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars below "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F7",
+   "field": "target"
+  },
+  {
+   "text": "."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

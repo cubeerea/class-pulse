@@ -1,0 +1,57 @@
+{
+ "why": "Monday homework completion is 50% (target 85%), while other days are at 93%.",
+ "next_step": "Send a reminder home before Monday and check in with the 25 scholars who missed Monday homework.",
+ "cited_facts": [
+  "F13"
+ ],
+ "top_issue": "F13",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Monday homework completion is "
+  },
+  {
+   "text": "50%",
+   "fact_id": "F13",
+   "field": "value"
+  },
+  {
+   "text": " (target "
+  },
+  {
+   "text": "85%",
+   "fact_id": "F13",
+   "field": "target"
+  },
+  {
+   "text": "), while other days are at "
+  },
+  {
+   "text": "93%",
+   "fact_id": "F13",
+   "field": "other_days_value"
+  },
+  {
+   "text": "."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Send a reminder home before Monday and check in with the "
+  },
+  {
+   "text": "25",
+   "fact_id": "F13",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars who missed Monday homework."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

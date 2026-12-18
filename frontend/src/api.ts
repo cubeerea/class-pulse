@@ -29,20 +29,41 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
-export async function fetchSummary(classId: string = CLASS_ID): Promise<Summary> {
-  if (USE_FIXTURES) return (await import('./mockApi')).mockSummary();
-  return request<Summary>(`/api/classes/${encodeURIComponent(classId)}/summary`);
+/**
+ * Builds a query string. `scenario` is passed on every GET once the Demo menu has
+ * picked one, because serverless containers don't share the POST's in-memory state.
+ */
+function query(params: Record<string, string | null | undefined>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) q.set(k, v);
+  }
+  const s = q.toString();
+  return s ? `?${s}` : '';
 }
 
-export async function fetchExplanation(classId: string = CLASS_ID): Promise<Explanation> {
-  if (USE_FIXTURES) return (await import('./mockApi')).mockExplanation();
-  return request<Explanation>(`/api/classes/${encodeURIComponent(classId)}/explanation`);
+const classPath = (classId: string): string => `/api/classes/${encodeURIComponent(classId)}`;
+
+export async function fetchSummary(scenario?: string | null, classId: string = CLASS_ID): Promise<Summary> {
+  if (USE_FIXTURES) return (await import('./mockApi')).mockSummary(scenario);
+  return request<Summary>(`${classPath(classId)}/summary${query({ scenario })}`);
 }
 
-export async function fetchDrilldown(factId: string, classId: string = CLASS_ID): Promise<Drilldown> {
-  if (USE_FIXTURES) return (await import('./mockApi')).mockDrilldown(factId);
-  const q = new URLSearchParams({ fact_id: factId });
-  return request<Drilldown>(`/api/classes/${encodeURIComponent(classId)}/drilldown?${q.toString()}`);
+export async function fetchExplanation(
+  scenario?: string | null,
+  classId: string = CLASS_ID,
+): Promise<Explanation> {
+  if (USE_FIXTURES) return (await import('./mockApi')).mockExplanation(scenario);
+  return request<Explanation>(`${classPath(classId)}/explanation${query({ scenario })}`);
+}
+
+export async function fetchDrilldown(
+  factId: string,
+  scenario?: string | null,
+  classId: string = CLASS_ID,
+): Promise<Drilldown> {
+  if (USE_FIXTURES) return (await import('./mockApi')).mockDrilldown(factId, scenario);
+  return request<Drilldown>(`${classPath(classId)}/drilldown${query({ fact_id: factId, scenario })}`);
 }
 
 export async function fetchScenarios(): Promise<ScenarioList> {

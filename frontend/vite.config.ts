@@ -11,6 +11,10 @@ export default defineConfig({
       '/api': 'http://localhost:8000',
     },
   },
+  build: {
+    // Recharts is most of the bundle (~165 kB gzipped in total); fine for one screen.
+    chunkSizeWarningLimit: 700,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

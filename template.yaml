@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Class Pulse API (FastAPI on Lambda via Mangum). Synthetic data only.
+
+Parameters:
+  AnthropicApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: Anthropic API key. Leave empty to run on template explanations only (the page still works).
+  AllowedOrigins:
+    Type: String
+    Default: "*"
+    Description: Comma-separated CORS origins, e.g. https://class-pulse.vercel.app
+  DailyCapUsd:
+    Type: String
+    Default: "1.00"
+    Description: Hard daily cap on LLM spend per warm Lambda container; template fallback beyond it.
+
+Globals:
+  Function:
+    Timeout: 15
+    MemorySize: 512
+    Runtime: python3.11
+    Architectures: [arm64]
+
+Resources:
+  ClassPulseApi:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      CodeUri: backend/
+      Handler: app.main.handler
+      ReservedConcurrentExecutions: 5   # cost guard: few containers, so the per-container cap stays meaningful
+      Environment:
+        Variables:
+          ANTHROPIC_API_KEY: !Ref AnthropicApiKey
+          CLASS_PULSE_CORS_ORIGINS: !Ref AllowedOrigins
+          CLASS_PULSE_DAILY_CAP_USD: !Ref DailyCapUsd
+          CLASS_PULSE_CACHE_DIR: /tmp/class-pulse
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the frontend's VITE_API_BASE
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"

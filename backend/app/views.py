@@ -99,7 +99,7 @@ def build_tiles(data: ClassData, result: RulesResult) -> list[dict[str, Any]]:
             "metrics": [_metric(subj)],
             "sparkline": subject_series(data, subject, n),
             "flags": [{"fact_id": f["id"], "status": f["status"],
-                       "text": f"{f['label']} ({f['standard']}): {f['value']}%"} for f in flagged],
+                       "text": f"{f['label']} ({f['standard']}): {f['value']}% (target {f['target']}%)"} for f in flagged],
             "drill_fact_id": flagged[0]["id"] if flagged else subj["id"],
         })
 
@@ -108,11 +108,10 @@ def build_tiles(data: ClassData, result: RulesResult) -> list[dict[str, Any]]:
     flags = []
     for f in extra:
         text = (f"{f['scholars_below']} scholars missing {f['min_absences']}+ days"
-                if f["type"] == "chronic_absence" else f"{f['label']}: {f['value']}%")
+                if f["type"] == "chronic_absence"
+                else f"{f['label']}: {f['value']}% (target {f['target']}%)")
         flags.append({"fact_id": f["id"], "status": f["status"], "text": text})
-    for f in (att, hw):
-        if f["status"] != "green":
-            flags.append({"fact_id": f["id"], "status": f["status"], "text": f"{f['label']}: {f['value']}%"})
+    # Attendance and homework are already shown as metrics; flags only add what they don't.
     flags.sort(key=lambda fl: -STATUS_ORDER[fl["status"]])
     tiles.append({
         "key": "attendance_homework",
@@ -122,7 +121,8 @@ def build_tiles(data: ClassData, result: RulesResult) -> list[dict[str, Any]]:
         "sparkline": attendance_series(data, n),
         "sparkline_secondary": homework_series(data, n),
         "flags": flags,
-        "drill_fact_id": flags[0]["fact_id"] if flags else att["id"],
+        "drill_fact_id": (flags[0]["fact_id"] if flags else
+                          max((att, hw), key=lambda f: STATUS_ORDER[f["status"]])["id"]),
     })
     return tiles
 

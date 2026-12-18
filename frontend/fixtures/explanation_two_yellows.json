@@ -1,0 +1,65 @@
+{
+ "why": "Measurement (4.MD.A.2) is at 70% (target 80%); 25 scholars are below target.",
+ "next_step": "Reteach solve measurement word problems in small groups tomorrow, starting with the 25 scholars below 80%.",
+ "cited_facts": [
+  "F6"
+ ],
+ "top_issue": "F6",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Measurement (4.MD.A.2) is at "
+  },
+  {
+   "text": "70%",
+   "fact_id": "F6",
+   "field": "value"
+  },
+  {
+   "text": " (target "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F6",
+   "field": "target"
+  },
+  {
+   "text": "); "
+  },
+  {
+   "text": "25",
+   "fact_id": "F6",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars are below target."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Reteach solve measurement word problems in small groups tomorrow, starting with the "
+  },
+  {
+   "text": "25",
+   "fact_id": "F6",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars below "
+  },
+  {
+   "text": "80%",
+   "fact_id": "F6",
+   "field": "target"
+  },
+  {
+   "text": "."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

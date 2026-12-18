@@ -102,6 +102,13 @@ export interface Segment {
   field?: string | null;
 }
 
+export interface ExplanationMeta {
+  cached?: boolean;
+  latency_ms?: number;
+  fallback_reason?: string | null;
+  model?: string | null;
+}
+
 export interface Explanation {
   why: string;
   next_step: string;
@@ -110,6 +117,7 @@ export interface Explanation {
   source: 'ai' | 'template';
   why_segments?: Segment[];
   next_step_segments?: Segment[];
+  meta?: ExplanationMeta;
 }
 
 export interface Summary {

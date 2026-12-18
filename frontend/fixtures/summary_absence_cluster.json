@@ -195,6 +195,7 @@
  "top_issue": "F12",
  "scenario": "absence_cluster",
  "class": {
+  "id": "4B",
   "name": "Class 4B",
   "teacher_name": "Ms. Williams",
   "grade": 4
@@ -340,11 +341,6 @@
      "fact_id": "F12",
      "status": "red",
      "text": "4 scholars missing 3+ days"
-    },
-    {
-     "fact_id": "F11",
-     "status": "yellow",
-     "text": "Attendance: 92%"
     }
    ],
    "drill_fact_id": "F12"

@@ -1,0 +1,73 @@
+{
+ "why": "Homework completion is 75% (target 85%), down from 84% 2 weeks earlier.",
+ "next_step": "Check in tomorrow with the 21 scholars below 85% on homework.",
+ "cited_facts": [
+  "F12"
+ ],
+ "top_issue": "F12",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "Homework completion is "
+  },
+  {
+   "text": "75%",
+   "fact_id": "F12",
+   "field": "value"
+  },
+  {
+   "text": " (target "
+  },
+  {
+   "text": "85%",
+   "fact_id": "F12",
+   "field": "target"
+  },
+  {
+   "text": "), down from "
+  },
+  {
+   "text": "84%",
+   "fact_id": "F12",
+   "field": "value_2wk_ago"
+  },
+  {
+   "text": " "
+  },
+  {
+   "text": "2",
+   "fact_id": null,
+   "field": "window_weeks"
+  },
+  {
+   "text": " weeks earlier."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Check in tomorrow with the "
+  },
+  {
+   "text": "21",
+   "fact_id": "F12",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars below "
+  },
+  {
+   "text": "85%",
+   "fact_id": "F12",
+   "field": "target"
+  },
+  {
+   "text": " on homework."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}

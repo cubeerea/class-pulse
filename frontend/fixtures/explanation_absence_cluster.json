@@ -1,0 +1,78 @@
+{
+ "why": "4 scholars missed 3+ days in the last 2 weeks; their attendance is 58% (target 95%).",
+ "next_step": "Call home tomorrow for the 4 scholars who missed 3+ days.",
+ "cited_facts": [
+  "F12"
+ ],
+ "top_issue": "F12",
+ "source": "template",
+ "why_segments": [
+  {
+   "text": "4",
+   "fact_id": "F12",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars missed "
+  },
+  {
+   "text": "3",
+   "fact_id": "F12",
+   "field": "min_absences"
+  },
+  {
+   "text": "+ days in the last "
+  },
+  {
+   "text": "2",
+   "fact_id": null,
+   "field": "window_weeks"
+  },
+  {
+   "text": " weeks; their attendance is "
+  },
+  {
+   "text": "58%",
+   "fact_id": "F12",
+   "field": "value"
+  },
+  {
+   "text": " (target "
+  },
+  {
+   "text": "95%",
+   "fact_id": "F12",
+   "field": "target"
+  },
+  {
+   "text": ")."
+  }
+ ],
+ "next_step_segments": [
+  {
+   "text": "Call home tomorrow for the "
+  },
+  {
+   "text": "4",
+   "fact_id": "F12",
+   "field": "scholars_below"
+  },
+  {
+   "text": " scholars who missed "
+  },
+  {
+   "text": "3",
+   "fact_id": "F12",
+   "field": "min_absences"
+  },
+  {
+   "text": "+ days."
+  }
+ ],
+ "meta": {
+  "cached": false,
+  "latency_ms": 0,
+  "fallback_reason": "no API key",
+  "model": "claude-haiku-5-5"
+ }
+}
