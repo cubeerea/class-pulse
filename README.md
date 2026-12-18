@@ -57,14 +57,21 @@ The verdict banner, tiles and heatmap are entirely deterministic. The AI writes 
 
 `uv run python evals/run_evals.py` runs all 10 scenarios through the full pipeline and writes [`backend/evals/results.md`](backend/evals/results.md).
 
-| Metric | Template baseline (no LLM) | Live LLM | Target |
+| Metric | Live LLM (`claude-haiku-5-5`) | Template only (LLM down) | Target |
 |---|---|---|---|
-| Class status matches planted story | 10/10 | _run pending: needs API key_ | 10/10 |
-| Top issue correct | 10/10 | _pending_ | ≥ 9/10 (S4) |
-| Ungrounded numbers shown | 0 | _pending_ | 0 (S3) |
-| Works with the LLM down | ✓ (S6) | | |
+| Class status matches planted story | 10/10 | 10/10 | 10/10 |
+| Top issue correct | **10/10** | 10/10 | ≥ 9/10 (S4) |
+| Ungrounded numbers shown | **0** | 0 | 0 (S3) |
+| Verifier pass on first try | 9/10 (prompt v4; v3 was 4/10) | — | — |
+| Fallback to template | 0/10 | 10/10 | — |
+| Explanation latency | mean 2.2 s, max 4.1 s (uncached) | instant | < 4 s (S5) |
+| Cost per explanation | ~$0.0004 | $0 | — |
 
-Unit tests: 104 backend tests (rules, verifier, explainer with a fake LLM, API) and 14 frontend tests (a smoke test for every scenario).
+The page works with the LLM down (S6): with no key, every scenario shows the template explanation.
+
+The first live run passed the checker on the first try only 4/10 times. The rejections were "Class **4**B" read as a number, the word "one", "**15** minutes" and an overlong next step. Prompt v4 rules those out, and the checker now ignores the class name; first-try passes rose to 9/10.
+
+Unit tests: 105 backend tests (rules, verifier, explainer with a fake LLM, API) and 14 frontend tests (a smoke test for every scenario).
 
 ## User testing
 

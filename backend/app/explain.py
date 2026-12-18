@@ -23,7 +23,7 @@ from app.rules import RulesResult, load_config
 from app.verify import annotate, verify
 
 MODEL = os.environ.get("CLASS_PULSE_MODEL", "claude-haiku-5-5")
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 # USD per million tokens for claude-haiku-5-5 (prompts under 100K tokens).
 PRICE_IN, PRICE_OUT = 0.10, 0.50
 MAX_ATTEMPTS = 2          # one retry with the verifier's errors, then the template
@@ -57,6 +57,8 @@ Output JSON with exactly these keys:
 Hard rules:
 - Every number you write must appear in a fact you cite (value, target, value_2wk_ago, change_2wk, scholars_below, min_absences, other_days_value) or be the window length (window_weeks / window_days). Copy numbers exactly. Do not compute new numbers (no differences, sums, averages or percentages of your own). Write numbers as digits, never as words, and do not use words like "half", "double" or "twice".
 - A change of -21 may be written as "fell 21 points". A value of 61 with target 80 is written "61% (target 80%)" or "61%, below the 80% target".
+- Do not mention the class name, the grade, times of day, or durations (no "15 minutes"). Never write the word "one" ("a" or "the" usually works).
+- Keep "why" under 280 characters and "next_step" under 200 characters, as one sentence with no semicolons.
 - Say "scholars", never "students".
 - Do not mention fact IDs in the text.
 - Only use facts with status "red" or "yellow" as problems. Green facts are on target.

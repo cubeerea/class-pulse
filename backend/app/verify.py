@@ -79,9 +79,13 @@ def _number_sources(cited: list[str], facts_json: dict[str, Any]) -> list[tuple[
     return out
 
 
+CLASS_RE = re.compile(r"\b(?:class\s+)?\d[A-Z]\b", re.IGNORECASE)  # "Class 4B", "4B"
+
+
 def _mask_codes(text: str) -> str:
-    """Replace standard codes like 4.NF.B.3 or RL.4.1 so their digits aren't read as numbers."""
-    return CODE_RE.sub(lambda m: "§" * len(m.group()), text)
+    """Hide standard codes (4.NF.B.3, RL.4.1) and class names (Class 4B): their digits aren't data."""
+    text = CODE_RE.sub(lambda m: "§" * len(m.group()), text)
+    return CLASS_RE.sub(lambda m: "§" * len(m.group()), text)
 
 
 def count_sentences(text: str) -> int:

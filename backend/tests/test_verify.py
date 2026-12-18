@@ -132,3 +132,11 @@ def test_annotate_links_numbers_to_facts(fractions: dict) -> None:
     assert ("61%", "F3", "value") in linked
     assert ("2", None, "window_weeks") in linked
     assert "".join(s["text"] for s in segs) == "Fractions fell from 82% to 61% in 2 weeks."
+
+
+def test_class_name_is_not_a_number(fractions: dict) -> None:
+    out = good_output()
+    out["why"] = "In Class 4B, fractions (4.NF.B.3) fell from 82% to 61% in 2 weeks."
+    assert verify(out, fractions).ok
+    out["why"] = "Fractions fell from 82% to 61% in 4 weeks."
+    assert not verify(out, fractions).ok
