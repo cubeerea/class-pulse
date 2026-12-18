@@ -1,0 +1,49 @@
+# Class Pulse thresholds and targets.
+# Every status color on the screen comes from these numbers via app/rules.py.
+# A teacher or PM can change a value here; no code change is needed.
+
+targets:
+  # Mastery = class average score on the most recent weekly quiz for a standard.
+  # 80% is the common "proficient" cut on standards-based quizzes.
+  mastery: 80
+  # Attendance = share of school days attended (present or tardy) over the window.
+  # 95% matches the usual chronic-absence early-warning line (missing ~1 day in 20).
+  attendance: 95
+  # Homework = share of assigned homework turned in over the window.
+  # 85% leaves room for an occasional miss without flagging the class.
+  homework: 85
+
+status:
+  # Yellow: below target by up to `yellow_band` points, OR down `drop_yellow`+ points over the window.
+  # Red:    more than `yellow_band` points below target, OR down `drop_red`+ points over the window.
+  # PRD defaults: 15 / 10 / 15.
+  yellow_band: 15
+  drop_yellow: 10
+  drop_red: 15
+
+window:
+  # "Recent" means the last 2 weeks: 2 weekly quizzes, 10 school days.
+  weeks: 2
+  days: 10
+
+chronic_absence:
+  # A scholar is flagged after missing this many days in the window (3 of 10 = 70% attendance).
+  min_absences: 3
+  # Yellow if at least this many scholars are flagged, red if at least `red_scholars`.
+  # One flagged scholar is a phone call; three is a pattern the class feels.
+  yellow_scholars: 1
+  red_scholars: 3
+
+homework_weekday:
+  # A single weekday is called out only when it is below the homework target AND
+  # at least this many points below the other weekdays. This keeps a class-wide
+  # slide from showing up as five separate weekday problems.
+  min_gap_vs_other_days: 10
+
+class_status:
+  # Winning: no red and at most this many yellows. Watch: more yellows, no red. Losing: any red.
+  max_yellow_for_winning: 1
+
+display:
+  heatmap_weeks: 6
+  sparkline_weeks: 4

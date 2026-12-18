@@ -1,0 +1,104 @@
+# Planted patterns for the synthetic data generator.
+# Each scenario doubles as ground truth for tests and evals:
+#   expected.class_status  - what rules.py must output
+#   expected.top_issue     - fact key(s) rules.py may pick as top issue (any one of them; [] = none)
+#
+# Weeks are numbered 0..9 (week 9 is the most recent). The baseline class is healthy:
+# mastery ~86% on every standard, attendance ~98%, homework ~92%.
+# Effects override the baseline:
+#   standards:        {code: {weeks: {week: class_mean}} }  or  {code: {level: class_mean}} (every week)
+#   absence_cluster:  {scholars, weeks, days_min, days_max, score_drop}
+#   attendance:       {rate, from_week}            class-wide attendance rate
+#   homework:         {rate, from_week}            class-wide homework completion
+#   homework_weekday: {weekday, rate, from_week}   0 = Monday
+
+scenarios:
+  fractions_slide:
+    description: Fractions (4.NF.B.3) falls from 82% to 61% over the last 2 weeks; reading stays green.
+    effects:
+      standards:
+        4.NF.B.3: {weeks: {0: 82, 1: 83, 2: 81, 3: 82, 4: 83, 5: 82, 6: 82, 7: 82, 8: 72, 9: 61}}
+    expected:
+      class_status: losing
+      top_issue: [standard_mastery:4.NF.B.3]
+
+  absence_cluster:
+    description: 4 scholars miss 3+ days in the last 2 weeks and their scores drop.
+    effects:
+      absence_cluster: {scholars: 4, weeks: [8, 9], days_min: 3, days_max: 5, score_drop: 18}
+    expected:
+      class_status: losing
+      top_issue: [chronic_absence]
+
+  homework_mondays:
+    description: Homework completion drops to 55% on Mondays only, for the last 3 weeks.
+    effects:
+      homework_weekday: {weekday: 0, rate: 0.55, from_week: 7}
+    expected:
+      class_status: losing
+      top_issue: [homework_weekday:Monday]
+
+  all_green:
+    description: Everything is on target.
+    effects: {}
+    expected:
+      class_status: winning
+      top_issue: []
+
+  reading_inference:
+    description: Inference standards (RL.4.1, RI.4.1) trail the other reading standards by 20+ points, all term.
+    effects:
+      standards:
+        RL.4.1: {level: 63}
+        RI.4.1: {level: 62}
+    expected:
+      class_status: losing
+      top_issue: [standard_mastery:RL.4.1, standard_mastery:RI.4.1]
+
+  multiplication_watch:
+    description: Multi-digit multiplication (4.NBT.B.5) dips from 86% to 73% in 2 weeks. One yellow, so the class is still winning.
+    effects:
+      standards:
+        4.NBT.B.5: {weeks: {7: 86, 8: 80, 9: 73}}
+    expected:
+      class_status: winning
+      top_issue: [standard_mastery:4.NBT.B.5]
+
+  two_yellows:
+    description: Measurement (4.MD.A.2) sits at 70% and theme (RL.4.2) at 75% all term. Two yellows means watch.
+    effects:
+      standards:
+        4.MD.A.2: {level: 70}
+        RL.4.2: {level: 75}
+    expected:
+      class_status: watch
+      top_issue: [standard_mastery:4.MD.A.2]
+
+  homework_and_attendance_slip:
+    description: Homework slides to 76% on every day and attendance dips to 92%. Homework is the bigger gap.
+    effects:
+      homework: {rate: 0.76, from_week: 7}
+      attendance: {rate: 0.92, from_week: 8}
+    expected:
+      class_status: watch
+      top_issue: [homework]
+
+  fractions_and_absence:
+    description: "Competing issues: the fractions slide plus 3 scholars missing 3+ days. Fractions affects far more scholars."
+    effects:
+      standards:
+        4.NF.B.3: {weeks: {7: 82, 8: 71, 9: 62}}
+      absence_cluster: {scholars: 3, weeks: [8, 9], days_min: 3, days_max: 4, score_drop: 12}
+    expected:
+      class_status: losing
+      top_issue: [standard_mastery:4.NF.B.3]
+
+  mondays_and_word_problems:
+    description: "Competing issues: Monday homework at 50% and word problems (4.OA.A.3) stuck at 72%. Mondays is the bigger gap."
+    effects:
+      homework_weekday: {weekday: 0, rate: 0.50, from_week: 7}
+      standards:
+        4.OA.A.3: {level: 72}
+    expected:
+      class_status: losing
+      top_issue: [homework_weekday:Monday]
