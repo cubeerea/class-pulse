@@ -31,6 +31,21 @@ function MetricValue({ metric, size }: { metric: TileMetric; size: 'lg' | 'md' }
   );
 }
 
+const RANK = { green: 0, yellow: 1, red: 2 } as const;
+
+/**
+ * When a subject's average is on target but a standard inside it is not, a plain
+ * "Off track" chip next to "80% (target 80%)" reads as a contradiction. Say why instead.
+ */
+function chipLabel(tile: TileData): string | undefined {
+  if (tile.metrics.length !== 1 || tile.status === 'green') return undefined;
+  const metric = tile.metrics[0];
+  if (!metric || RANK[metric.status] >= RANK[tile.status]) return undefined;
+  const n = tile.flags.filter((f) => f.status === tile.status).length;
+  const noun = n === 1 ? 'standard' : 'standards';
+  return tile.status === 'red' ? `${n} ${noun} off track` : `${n} ${noun} to watch`;
+}
+
 export function Tile({ tile, facts, onOpen }: Props) {
   const twoMetrics = tile.metrics.length > 1;
   const secondary = tile.sparkline_secondary;
@@ -49,7 +64,7 @@ export function Tile({ tile, facts, onOpen }: Props) {
     >
       <span className="flex w-full items-center justify-between gap-2">
         <span className="text-base font-semibold text-gray-900">{tile.title}</span>
-        <StatusChip status={tile.status} />
+        <StatusChip status={tile.status} label={chipLabel(tile)} />
       </span>
 
       {!twoMetrics && tile.metrics[0] && (

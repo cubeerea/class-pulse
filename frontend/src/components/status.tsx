@@ -93,7 +93,15 @@ export function StatusIcon({ status, className = 'h-4 w-4', colorClass, title }:
   );
 }
 
-export function StatusChip({ status, size = 'sm' }: { status: Status; size?: 'sm' | 'md' }) {
+export function StatusChip({
+  status,
+  size = 'sm',
+  label,
+}: {
+  status: Status;
+  size?: 'sm' | 'md';
+  label?: string;
+}) {
   const m = STATUS_META[status];
   const sizing = size === 'md' ? 'px-3 py-1 text-sm' : 'px-2 py-0.5 text-xs';
   return (
@@ -101,7 +109,7 @@ export function StatusChip({ status, size = 'sm' }: { status: Status; size?: 'sm
       className={`inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap ${m.soft} ${m.ink} ${sizing}`}
     >
       <StatusIcon status={status} className={size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5'} colorClass={m.ink} />
-      {m.label}
+      {label ?? m.label}
     </span>
   );
 }
