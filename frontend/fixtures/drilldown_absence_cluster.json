@@ -1,0 +1,74 @@
+{
+ "fact_id": "F12",
+ "title": "Scholars missing 3+ days",
+ "metric": "Attendance",
+ "target": 95,
+ "status": "red",
+ "below_target": 4,
+ "scholars": [
+  {
+   "id": "S07",
+   "name": "Roger S.",
+   "current": 50,
+   "trend": [
+    100,
+    100,
+    100,
+    100,
+    40,
+    60
+   ],
+   "note": "5 of 10 days missed",
+   "target": 95,
+   "status": "red"
+  },
+  {
+   "id": "S26",
+   "name": "Tina W.",
+   "current": 50,
+   "trend": [
+    100,
+    100,
+    100,
+    100,
+    60,
+    40
+   ],
+   "note": "5 of 10 days missed",
+   "target": 95,
+   "status": "red"
+  },
+  {
+   "id": "S14",
+   "name": "Kyle C.",
+   "current": 60,
+   "trend": [
+    100,
+    100,
+    100,
+    100,
+    60,
+    60
+   ],
+   "note": "4 of 10 days missed",
+   "target": 95,
+   "status": "red"
+  },
+  {
+   "id": "S21",
+   "name": "Shawn E.",
+   "current": 70,
+   "trend": [
+    100,
+    100,
+    100,
+    100,
+    80,
+    60
+   ],
+   "note": "3 of 10 days missed",
+   "target": 95,
+   "status": "red"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "why": "Fractions (4.NF.B.3) fell from 82% to 61% in 2 weeks, and 28 scholars are now below the 80% target. Reading is steady at 86%.",
+ "next_step": "Reteach adding fractions with like denominators to the 28 scholars below 80% in small groups tomorrow.",
+ "cited_facts": ["F3", "F2"],
+ "top_issue": "F3",
+ "source": "ai",
+ "why_segments": [
+  {"text": "Fractions (4.NF.B.3) fell from "},
+  {"text": "82%", "fact_id": "F3", "field": "value_2wk_ago"},
+  {"text": " to "},
+  {"text": "61%", "fact_id": "F3", "field": "value"},
+  {"text": " in "},
+  {"text": "2", "fact_id": null, "field": "window_weeks"},
+  {"text": " weeks, and "},
+  {"text": "28", "fact_id": "F3", "field": "scholars_below"},
+  {"text": " scholars are now below the "},
+  {"text": "80%", "fact_id": "F3", "field": "target"},
+  {"text": " target. Reading is steady at "},
+  {"text": "86%", "fact_id": "F2", "field": "value"},
+  {"text": "."}
+ ],
+ "next_step_segments": [
+  {"text": "Reteach adding fractions with like denominators to the "},
+  {"text": "28", "fact_id": "F3", "field": "scholars_below"},
+  {"text": " scholars below "},
+  {"text": "80%", "fact_id": "F3", "field": "target"},
+  {"text": " in small groups tomorrow."}
+ ]
+}

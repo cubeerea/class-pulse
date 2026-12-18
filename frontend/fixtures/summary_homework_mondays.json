@@ -1,0 +1,675 @@
+{
+ "class_status": "losing",
+ "context": {
+  "class_name": "Class 4B",
+  "as_of": "2026-12-11",
+  "class_size": 28,
+  "window_weeks": 2,
+  "window_days": 10
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "key": "subject_mastery:math",
+   "type": "subject_mastery",
+   "label": "Math",
+   "subject": "math",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 86,
+   "change_2wk": -1,
+   "scholars_below": 5,
+   "status": "green"
+  },
+  {
+   "id": "F2",
+   "key": "subject_mastery:reading",
+   "type": "subject_mastery",
+   "label": "Reading",
+   "subject": "reading",
+   "value": 86,
+   "target": 80,
+   "value_2wk_ago": 85,
+   "change_2wk": 1,
+   "scholars_below": 6,
+   "status": "green"
+  },
+  {
+   "id": "F3",
+   "key": "standard_mastery:4.NF.B.3",
+   "type": "standard_mastery",
+   "label": "Fractions",
+   "subject": "math",
+   "standard": "4.NF.B.3",
+   "description": "Add and subtract fractions with like denominators",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 86,
+   "change_2wk": -1,
+   "scholars_below": 7,
+   "status": "green"
+  },
+  {
+   "id": "F4",
+   "key": "standard_mastery:4.NBT.B.5",
+   "type": "standard_mastery",
+   "label": "Multiplication",
+   "subject": "math",
+   "standard": "4.NBT.B.5",
+   "description": "Multiply multi-digit whole numbers",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 86,
+   "change_2wk": -1,
+   "scholars_below": 11,
+   "status": "green"
+  },
+  {
+   "id": "F5",
+   "key": "standard_mastery:4.OA.A.3",
+   "type": "standard_mastery",
+   "label": "Word problems",
+   "subject": "math",
+   "standard": "4.OA.A.3",
+   "description": "Solve multistep word problems",
+   "value": 86,
+   "target": 80,
+   "value_2wk_ago": 86,
+   "change_2wk": 0,
+   "scholars_below": 8,
+   "status": "green"
+  },
+  {
+   "id": "F6",
+   "key": "standard_mastery:4.MD.A.2",
+   "type": "standard_mastery",
+   "label": "Measurement",
+   "subject": "math",
+   "standard": "4.MD.A.2",
+   "description": "Solve measurement word problems",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 85,
+   "change_2wk": 0,
+   "scholars_below": 7,
+   "status": "green"
+  },
+  {
+   "id": "F7",
+   "key": "standard_mastery:RL.4.1",
+   "type": "standard_mastery",
+   "label": "Inference (stories)",
+   "subject": "reading",
+   "standard": "RL.4.1",
+   "description": "Draw inferences from literary text",
+   "value": 86,
+   "target": 80,
+   "value_2wk_ago": 84,
+   "change_2wk": 2,
+   "scholars_below": 5,
+   "status": "green"
+  },
+  {
+   "id": "F8",
+   "key": "standard_mastery:RI.4.1",
+   "type": "standard_mastery",
+   "label": "Inference (nonfiction)",
+   "subject": "reading",
+   "standard": "RI.4.1",
+   "description": "Draw inferences from informational text",
+   "value": 88,
+   "target": 80,
+   "value_2wk_ago": 87,
+   "change_2wk": 1,
+   "scholars_below": 4,
+   "status": "green"
+  },
+  {
+   "id": "F9",
+   "key": "standard_mastery:RL.4.2",
+   "type": "standard_mastery",
+   "label": "Theme",
+   "subject": "reading",
+   "standard": "RL.4.2",
+   "description": "Determine the theme of a story",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 85,
+   "change_2wk": 0,
+   "scholars_below": 7,
+   "status": "green"
+  },
+  {
+   "id": "F10",
+   "key": "standard_mastery:RI.4.4",
+   "type": "standard_mastery",
+   "label": "Vocabulary",
+   "subject": "reading",
+   "standard": "RI.4.4",
+   "description": "Determine the meaning of academic words",
+   "value": 85,
+   "target": 80,
+   "value_2wk_ago": 84,
+   "change_2wk": 1,
+   "scholars_below": 7,
+   "status": "green"
+  },
+  {
+   "id": "F11",
+   "key": "attendance",
+   "type": "attendance",
+   "label": "Attendance",
+   "value": 98,
+   "target": 95,
+   "value_2wk_ago": 98,
+   "change_2wk": 0,
+   "scholars_below": 6,
+   "status": "green"
+  },
+  {
+   "id": "F12",
+   "key": "homework",
+   "type": "homework",
+   "label": "Homework",
+   "value": 85,
+   "target": 85,
+   "value_2wk_ago": 89,
+   "change_2wk": -4,
+   "scholars_below": 9,
+   "status": "green"
+  },
+  {
+   "id": "F13",
+   "key": "homework_weekday:Monday",
+   "type": "homework_weekday",
+   "label": "Monday homework",
+   "weekday": "Monday",
+   "other_days_value": 93,
+   "value": 54,
+   "target": 85,
+   "value_2wk_ago": 73,
+   "change_2wk": -19,
+   "scholars_below": 26,
+   "status": "red"
+  }
+ ],
+ "top_issue": "F13",
+ "scenario": "homework_mondays",
+ "class": {
+  "name": "Class 4B",
+  "teacher_name": "Ms. Williams",
+  "grade": 4
+ },
+ "verdict": {
+  "status": "losing",
+  "word": "LOSING",
+  "area": "Homework",
+  "fact_id": "F13",
+  "line": "Monday homework is at 54% (target 85%)."
+ },
+ "tiles": [
+  {
+   "key": "math",
+   "title": "Math",
+   "status": "green",
+   "metrics": [
+    {
+     "label": "Math",
+     "fact_id": "F1",
+     "status": "green",
+     "value": 85,
+     "target": 80,
+     "change_2wk": -1
+    }
+   ],
+   "sparkline": [
+    {
+     "week": "Nov 16",
+     "value": 88
+    },
+    {
+     "week": "Nov 23",
+     "value": 86
+    },
+    {
+     "week": "Nov 30",
+     "value": 86
+    },
+    {
+     "week": "Dec 7",
+     "value": 85
+    }
+   ],
+   "flags": [],
+   "drill_fact_id": "F1"
+  },
+  {
+   "key": "reading",
+   "title": "Reading",
+   "status": "green",
+   "metrics": [
+    {
+     "label": "Reading",
+     "fact_id": "F2",
+     "status": "green",
+     "value": 86,
+     "target": 80,
+     "change_2wk": 1
+    }
+   ],
+   "sparkline": [
+    {
+     "week": "Nov 16",
+     "value": 86
+    },
+    {
+     "week": "Nov 23",
+     "value": 85
+    },
+    {
+     "week": "Nov 30",
+     "value": 86
+    },
+    {
+     "week": "Dec 7",
+     "value": 86
+    }
+   ],
+   "flags": [],
+   "drill_fact_id": "F2"
+  },
+  {
+   "key": "attendance_homework",
+   "title": "Attendance & Homework",
+   "status": "red",
+   "metrics": [
+    {
+     "label": "Attendance",
+     "fact_id": "F11",
+     "status": "green",
+     "value": 98,
+     "target": 95,
+     "change_2wk": 0
+    },
+    {
+     "label": "Homework",
+     "fact_id": "F12",
+     "status": "green",
+     "value": 85,
+     "target": 85,
+     "change_2wk": -4
+    }
+   ],
+   "sparkline": [
+    {
+     "week": "Nov 16",
+     "value": 98
+    },
+    {
+     "week": "Nov 23",
+     "value": 98
+    },
+    {
+     "week": "Nov 30",
+     "value": 98
+    },
+    {
+     "week": "Dec 7",
+     "value": 98
+    }
+   ],
+   "sparkline_secondary": [
+    {
+     "week": "Nov 16",
+     "value": 93
+    },
+    {
+     "week": "Nov 23",
+     "value": 85
+    },
+    {
+     "week": "Nov 30",
+     "value": 85
+    },
+    {
+     "week": "Dec 7",
+     "value": 85
+    }
+   ],
+   "flags": [
+    {
+     "fact_id": "F13",
+     "status": "red",
+     "text": "Monday homework: 54%"
+    }
+   ],
+   "drill_fact_id": "F13"
+  }
+ ],
+ "heatmap": {
+  "weeks": [
+   "Nov 2",
+   "Nov 9",
+   "Nov 16",
+   "Nov 23",
+   "Nov 30",
+   "Dec 7"
+  ],
+  "target": 80,
+  "rows": [
+   {
+    "standard": "4.NF.B.3",
+    "label": "Fractions",
+    "subject": "math",
+    "fact_id": "F3",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 85,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "4.NBT.B.5",
+    "label": "Multiplication",
+    "subject": "math",
+    "fact_id": "F4",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 85,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "4.OA.A.3",
+    "label": "Word problems",
+    "subject": "math",
+    "fact_id": "F5",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 89,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 86,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "4.MD.A.2",
+    "label": "Measurement",
+    "subject": "math",
+    "fact_id": "F6",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 88,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 85,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "RL.4.1",
+    "label": "Inference (stories)",
+    "subject": "reading",
+    "fact_id": "F7",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 88,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 86,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "RI.4.1",
+    "label": "Inference (nonfiction)",
+    "subject": "reading",
+    "fact_id": "F8",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 88,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "RL.4.2",
+    "label": "Theme",
+    "subject": "reading",
+    "fact_id": "F9",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 85,
+      "status": "green"
+     }
+    ]
+   },
+   {
+    "standard": "RI.4.4",
+    "label": "Vocabulary",
+    "subject": "reading",
+    "fact_id": "F10",
+    "status": "green",
+    "cells": [
+     {
+      "week": "Nov 2",
+      "value": 87,
+      "status": "green"
+     },
+     {
+      "week": "Nov 9",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 16",
+      "value": 86,
+      "status": "green"
+     },
+     {
+      "week": "Nov 23",
+      "value": 84,
+      "status": "green"
+     },
+     {
+      "week": "Nov 30",
+      "value": 85,
+      "status": "green"
+     },
+     {
+      "week": "Dec 7",
+      "value": 85,
+      "status": "green"
+     }
+    ]
+   }
+  ]
+ },
+ "explanation": null
+}
