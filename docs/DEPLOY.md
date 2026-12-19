@@ -61,10 +61,16 @@ Prerequisites: a Vercel account and the CLI (`npm i -g vercel`), or import the G
 
 ```bash
 cd class-pulse/frontend
-vercel link                                   # set root directory: frontend
+vercel link                                   # links the project and connects the GitHub repo
+vercel project update class-pulse --root-directory frontend   # required: package.json lives in frontend/
 vercel env add VITE_API_BASE production       # paste the ApiUrl from step 1 (no trailing slash)
-vercel deploy --prod
 ```
+
+After that, **every push to `main` deploys production automatically.** To deploy by hand, run
+`npx vercel deploy --prod` from the **repo root** (the project's Root Directory is already `frontend`).
+
+The first push-triggered build failed with `Could not read package.json` because the Root Directory was
+still `.`; setting it to `frontend` fixed it.
 
 Dashboard route: New Project → import `class-pulse` → Root Directory `frontend` → Framework Vite →
 add env var `VITE_API_BASE` → Deploy.
