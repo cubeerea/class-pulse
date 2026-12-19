@@ -1,7 +1,7 @@
 # Deploying Class Pulse
 
 **Backend: live** at `https://k6z11azfad.execute-api.us-east-1.amazonaws.com` (stack `class-pulse`, us-east-1, deployed 2026-12-18).
-**Frontend: not deployed yet** (step 2).
+**Frontend: live** at https://class-pulse-zeta.vercel.app (Vercel project `class-pulse`). CORS on the API is locked to the two stable Vercel aliases.
 
 Measured on the live API: the summary takes 0.3–0.5 s warm and about 2 s cold. Uncached AI explanations take 1.9–4.1 s warm; reloads take about 0.3 s from the cache. A scheduled warm-up ping every 5 minutes keeps a container warm with the Anthropic SDK loaded, because importing it costs several seconds on a cold container.
 
@@ -69,7 +69,8 @@ vercel deploy --prod
 Dashboard route: New Project → import `class-pulse` → Root Directory `frontend` → Framework Vite →
 add env var `VITE_API_BASE` → Deploy.
 
-Then set `AllowedOrigins` on the SAM stack to the Vercel URL (`sam deploy` again) so CORS is no longer `*`.
+Then set `AllowedOrigins` on the SAM stack to the Vercel URL(s), comma-separated, and run `sam deploy` again so CORS is no longer `*`.
+Per-deployment hash URLs (`class-pulse-<hash>-….vercel.app`) are not allowed by CORS; use the stable aliases.
 
 ## 3. Done-when check (PRD Phase 5)
 

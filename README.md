@@ -4,7 +4,7 @@ Teachers' data is spread across gradebooks, quizzes, attendance and homework tra
 
 ![Class Pulse screenshot: LOSING in Math. Fractions mastery fell 21 points in 2 weeks.](docs/screenshot.png)
 
-**Live API:** `https://k6z11azfad.execute-api.us-east-1.amazonaws.com/api/classes/4B/summary` (AWS Lambda). **Live screen:** _frontend deploy pending, see [docs/DEPLOY.md](docs/DEPLOY.md)._ Use the **Demo** menu (top right) to switch between 10 planted stories.
+**Live demo: https://class-pulse-zeta.vercel.app** (frontend on Vercel, API on AWS Lambda). Use the **Demo** menu (top right) to switch between 10 planted stories.
 
 > All data is synthetic. Names come from Faker. No real student data is used anywhere, so the repo can be public under FERPA.
 
